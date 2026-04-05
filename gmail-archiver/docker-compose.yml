@@ -1,0 +1,32 @@
+version: "3.9"
+
+services:
+  gmail-archiver:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: gmail-archiver
+    restart: unless-stopped
+    env_file: .env
+
+    ports:
+      - "${DASHBOARD_PORT:-8080}:8080"
+
+    volumes:
+      # Google OAuth credentials and token (read-only mount)
+      - ${CONFIG_DIR:-/srv/gmail-archiver/config}:/config:ro
+      # Archived emails output directory (read-write)
+      - ${ARCHIVE_DIR:-/srv/gmail-archiver/archive}:/archive
+      # SQLite database and log files (read-write)
+      - ${LOG_DIR:-/srv/gmail-archiver/logs}:/logs
+
+    # Forward the container's timezone so timestamps match the host
+    environment:
+      - TZ=${TIMEZONE:-America/New_York}
+
+    # Limit resource usage on shared servers
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+          cpus: "0.5"

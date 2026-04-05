@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gmail Archiver</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+<!-- ── Header ──────────────────────────────────────────────────────────────── -->
+<header class="header">
+  <span class="header-title">&#9993; Gmail Archiver</span>
+
+  <div class="header-meta">
+    <span>Last run:&nbsp;<strong id="last-run-time">—</strong></span>
+    <span id="last-run-badge"></span>
+  </div>
+
+  <div class="header-spacer"></div>
+
+  <div class="header-meta">
+    <button id="btn-run-now" class="btn btn-primary">
+      <span class="btn-icon">&#9654; Run Now</span>
+      <span class="spinner"></span>
+    </button>
+    <span class="clock" id="clock"></span>
+  </div>
+</header>
+
+<!-- ── Main content ─────────────────────────────────────────────────────────── -->
+<main class="container">
+
+  <!-- ── Summary cards ──────────────────────────────────────────────────────── -->
+  <section class="section">
+    <div class="section-title">Summary</div>
+    <div class="cards">
+      <div class="card">
+        <div class="card-label">Total Archived</div>
+        <div class="card-value green" id="stat-total-archived">—</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Total Filtered</div>
+        <div class="card-value yellow" id="stat-total-filtered">—</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Last Run: Archived</div>
+        <div class="card-value" id="stat-last-archived">—</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Last Run: Filtered</div>
+        <div class="card-value" id="stat-last-filtered">—</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Recent runs ────────────────────────────────────────────────────────── -->
+  <section class="section">
+    <div class="section-title">Recent Runs</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Started</th>
+            <th>Duration</th>
+            <th>Found</th>
+            <th>Archived</th>
+            <th>Filtered</th>
+            <th>Skipped</th>
+            <th>Errors</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="runs-tbody">
+          <tr><td colspan="8" style="color:var(--text-muted);text-align:center;padding:20px">Loading…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ── Email log ──────────────────────────────────────────────────────────── -->
+  <section class="section">
+    <div class="section-title">Email Log</div>
+
+    <!-- Controls -->
+    <div class="controls">
+      <input
+        id="search-input"
+        class="input input-search"
+        type="search"
+        placeholder="Search subject or sender…"
+        autocomplete="off"
+      />
+
+      <select id="status-filter" class="input">
+        <option value="">All statuses</option>
+        <option value="archived">Archived</option>
+        <option value="filtered">Filtered</option>
+        <option value="skipped">Skipped</option>
+        <option value="error">Errors</option>
+      </select>
+
+      <input id="date-from" class="input" type="date" title="Date from" />
+      <input id="date-to"   class="input" type="date" title="Date to" />
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Date Received</th>
+            <th>From</th>
+            <th>Subject</th>
+            <th>Status</th>
+            <th>Filter Reason</th>
+            <th>Attachments</th>
+            <th>Folder</th>
+          </tr>
+        </thead>
+        <tbody id="emails-tbody">
+          <tr><td colspan="7" style="color:var(--text-muted);text-align:center;padding:20px">Loading…</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination">
+      <span id="page-info">—</span>
+      <button id="btn-prev" class="btn" disabled>&#8592; Prev</button>
+      <button id="btn-next" class="btn" disabled>Next &#8594;</button>
+    </div>
+  </section>
+
+  <!-- ── Live log panel ─────────────────────────────────────────────────────── -->
+  <section class="section">
+    <div class="log-panel">
+      <div class="log-panel-header" id="log-header">
+        <span class="log-panel-title">&#128196; Live Log (last 200 lines)</span>
+        <div style="display:flex;align-items:center;gap:10px">
+          <button id="btn-refresh-logs" class="btn" style="font-size:0.75rem;padding:3px 10px">Refresh</button>
+          <span id="log-toggle">&#9660;</span>
+        </div>
+      </div>
+      <div class="log-panel-body" id="log-body">
+        <div class="log-output" id="log-output">Click the panel header to load logs.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="last-updated" id="last-updated">Last updated: —</div>
+</main>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
